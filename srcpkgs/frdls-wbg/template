@@ -1,7 +1,7 @@
 # Template file for 'frdls-wbg'
 pkgname=frdls-wbg
 version=20261024.124800
-revision=1
+revision=2
 _git=https://codeberg.org/frdls/wbg
 _commit=d7e2399e888da4295ef6d2afcd7b1de33e9e109e
 build_style=meson
