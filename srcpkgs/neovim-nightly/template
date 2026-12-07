@@ -1,10 +1,10 @@
 # Template file for 'neovim-nightly'
 pkgname=neovim-nightly
-version=20261201.023656
+version=20261207.005539
 revision=1
 _git=https://github.com/neovim/neovim
 _ref=nightly
-_commit=3811b84409ca643c8a0dc2a32951ce096a88179f
+_commit=3e038128f52470d3d20ec0528ba6888d6d02a7ab
 build_style=cmake
 build_helper="qemu"
 configure_args="-DCOMPILE_LUA=OFF -DENABLE_TRANSLATIONS=ON -DPREFER_LUA=$(vopt_if luajit OFF ON)"
@@ -19,7 +19,7 @@ license="Apache-2.0 AND Vim"
 homepage="https://neovim.io"
 changelog="https://github.com/neovim/neovim/commits/nightly"
 distfiles="${_git}/archive/${_commit}.tar.gz"
-checksum=fc34409a504cf91559c3832c4d9b97e487eb90c6796fc958db5003f538c1da44
+checksum=d75922a0e57629bfe6839102a99d86ccf5ddda13a075ad2cc87efa0a0df07690
 provides="neovim-${version}_${revision}"
 replaces="neovim>=0"
 
