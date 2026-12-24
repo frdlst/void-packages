@@ -1,0 +1,7 @@
+#!/bin/sh
+#
+# Kernel hook for Limine.
+#
+# Arguments passed to this script: $1 pkgname, $2 version.
+#
+exec update-limine

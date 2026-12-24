@@ -1,0 +1,18 @@
+# Template file for 'limine-void'
+pkgname=limine-void
+version=2026.11.22
+revision=1
+depends="limine efibootmgr"
+short_desc="Void Linux integration for the Limine boot manager"
+maintainer="Orphaned <orphan@voidlinux.org>"
+license="Public Domain"
+homepage="https://voidlinux.org/"
+conf_files="/etc/limine.conf"
+
+do_install() {
+	vbin ${FILESDIR}/update-limine
+	vbin ${FILESDIR}/limine-install
+	vinstall ${FILESDIR}/limine.conf 644 etc
+	vinstall ${FILESDIR}/kernel.hook 744 etc/kernel.d/post-install 50-limine
+	vinstall ${FILESDIR}/kernel.hook 744 etc/kernel.d/post-remove 50-limine
+}

@@ -1,0 +1,41 @@
+#!/bin/sh
+#
+# Install Limine to the EFI system partition mounted at /boot
+# and add a "Limine" entry to the firmware boot menu.
+#
+set -e
+
+die() { echo "limine-install: $*" >&2; exit 1; }
+
+[ -d /sys/firmware/efi ] || die "system is not booted in UEFI mode"
+[ "$(findmnt -no FSTYPE /boot)" = vfat ] || die "/boot is not a FAT EFI system partition"
+
+case "$(uname -m)" in
+	x86_64|i686)
+		if [ "$(cat /sys/firmware/efi/fw_platform_size)" = 32 ]; then
+			efi=BOOTIA32.EFI
+		else
+			efi=BOOTX64.EFI
+		fi ;;
+	aarch64) efi=BOOTAA64.EFI ;;
+	riscv64) efi=BOOTRISCV64.EFI ;;
+	loongarch64) efi=BOOTLOONGARCH64.EFI ;;
+	*) die "unsupported architecture $(uname -m)" ;;
+esac
+
+mkdir -p /boot/EFI/limine
+cp /usr/share/limine/$efi /boot/EFI/limine/
+echo "limine-install: installed /boot/EFI/limine/$efi"
+
+loader="\\EFI\\limine\\$efi"
+if efibootmgr | grep -qiF "$loader"; then
+	echo "limine-install: firmware boot entry for $loader already exists"
+else
+	part="$(findmnt -no SOURCE /boot)"
+	disk="/dev/$(lsblk -no PKNAME "$part")"
+	num="$(cat "/sys/class/block/${part##*/}/partition")"
+	efibootmgr -q -c -d "$disk" -p "$num" -L Limine -l "$loader"
+	echo "limine-install: added firmware boot entry \"Limine\" ($disk partition $num)"
+fi
+
+update-limine
